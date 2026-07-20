@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fed6e3 0%, #a8c1ef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Container & Reveal System */
+        .wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        /* Envelope / Intro Button */
+        .envelope-btn {
+            background: #ff4b72;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 75, 114, 0.3);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            animation: pulse 2s infinite;
+        }
+        .envelope-btn:hover {
+            transform: scale(1.05);
+            background: #ff2a57;
+        }
+
+        /* The Surprise Card */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+        }
+        .card.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 20px rgba(255, 75, 114, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 10px 30px rgba(255, 75, 114, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 10px 20px rgba(255, 75, 114, 0.3); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Elements */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ff4b72;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            background: #eee;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            color: #ff4b72;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Confetti Elements */
+        .confetti {
+            position: fixed;
+            bottom: -50px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 4s linear forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Step 1: The Clickable Trigger -->
+        <button class="envelope-btn" id="openBtn">🎁 Open Your Surprise!</button>
+
+        <!-- Step 2: The Hidden Card -->
+        <div class="card" id="birthdayCard">
+            <div class="photo-frame">
+                <!-- Replace with your friend's image link later -->
+                <img src="https://unsplash.com" alt="Birthday Image">
+            </div>
+            <h1>Happy Birthday! 🎉</h1>
+            <p>Wishing you a wonderful day filled with love, laughter, and endless joy. Thank you for being such an amazing person! 🥳✨</p>
+            <p style="font-weight: bold; color: #a8c1ef;">❤️ From Your Name</p>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const card = document.getElementById('birthdayCard');
+        
+        // Emojis to use for confetti shower
+        const emojis = ['🎉', '🎂', '🎈', '✨', '💖', '🎁', '🥳'];
+
+        openBtn.addEventListener('click', () => {
+            // Hide the button smoothly
+            openBtn.style.display = 'none';
+            
+            // Activate card entry animation
+            card.classList.add('active');
+            
+            // Run confetti trigger loop
+            startConfettiShower();
+        });
+
+        function createConfettiPiece() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Randomize look and entry point
+            confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = (Math.random() * 2 + 3) + 's'; // Between 3-5 seconds
+            confetti.style.fontSize = (Math.random() * 20 + 20) + 'px'; // Between 20-40px
+            
+            document.body.appendChild(confetti);
+            
+            // Clean up elements after animation finishes
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        function startConfettiShower() {
+            // Create initial heavy burst
+            for (let i = 0; i < 40; i++) {
+                setTimeout(createConfettiPiece, i * 50);
+            }
+            // Keep dropping light confetti indefinitely
+            setInterval(createConfettiPiece, 300);
+        }
+    </script>
+</body>
+</html>
